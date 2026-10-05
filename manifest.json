@@ -2,6 +2,7 @@
   "name": "Meu Treino 5 Dias",
   "short_name": "Meu Treino",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#fff8fc",
   "theme_color": "#b24d8c",

@@ -1,14 +1,7 @@
-ATUALIZAÇÃO V6
-
-Dia 2:
-- Puxada baixa removida
-- Crucifixo inverso / Peck Deck invertido — 3 × 12–15 adicionado
-
-Dia 4:
-- Crucifixo inverso removido
-- Crucifixo de peito / Peck Deck — 3 × 10–12 adicionado
-
-Cache atualizado para v6.
-
-Mensagem de commit sugerida:
-Atualiza exercícios dos dias 2 e 4
+Versão final revisada v7.
+Dia 1: removida Mesa flexora.
+Dia 2: Crucifixo inverso no lugar da Puxada baixa.
+Dia 3: saiu Hip Thrust e entrou Panturrilha.
+Dia 4: Crucifixo de peito / Peck Deck.
+Dia 5: adicionada Panturrilha.
+Commit sugerido: Revisa treino completo e adiciona panturrilha
