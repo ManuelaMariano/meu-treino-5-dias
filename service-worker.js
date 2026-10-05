@@ -1,9 +1,11 @@
-const CACHE='meu-treino-v5';
+const CACHE='meu-treino-v6';
 const ASSETS=['./','./index.html','./manifest.json','./icon.svg'];
+
 self.addEventListener('install', event => {
   self.skipWaiting();
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
 });
+
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys => Promise.all(
@@ -11,6 +13,7 @@ self.addEventListener('activate', event => {
     )).then(() => self.clients.claim())
   );
 });
+
 self.addEventListener('fetch', event => {
   if (event.request.mode === 'navigate') {
     event.respondWith(fetch(event.request).catch(() => caches.match('./index.html')));

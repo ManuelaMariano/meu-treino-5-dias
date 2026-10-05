@@ -1,12 +1,14 @@
-MEU TREINO 5 DIAS — SEM ROSCA NA POLIA
+ATUALIZAÇÃO V6
 
 Dia 2:
-- Puxada alta — 3 × 10–12
-- Remada baixa — 3 × 10–12
-- Remada articulada — 3 × 10–12
-- Puxada baixa — 3 × 10–12
-- Rosca bíceps na máquina — 3 × 10–12
-- Remada curvada — 3 × 10–12 (EXTRA)
+- Puxada baixa removida
+- Crucifixo inverso / Peck Deck invertido — 3 × 12–15 adicionado
 
-A Rosca bíceps na polia foi removida.
-Envie/substitua TODOS os arquivos no GitHub para atualizar também o cache do app.
+Dia 4:
+- Crucifixo inverso removido
+- Crucifixo de peito / Peck Deck — 3 × 10–12 adicionado
+
+Cache atualizado para v6.
+
+Mensagem de commit sugerida:
+Atualiza exercícios dos dias 2 e 4
