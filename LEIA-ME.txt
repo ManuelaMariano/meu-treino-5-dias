@@ -1,4 +1,10 @@
-Treino da Manu • Janeiro de 2027
-Para atualizar sua página, mantenha os quatro arquivos do app juntos no mesmo diretório do site. Em HTTPS, abra online uma vez para preparar a versão offline. Se já usava a versão 7, recarregue a página depois da atualização.
-O navegador procura registros antigos para exercícios equivalentes se o endereço do site e o navegador forem os mesmos. Confira as cargas antes do uso. Os campos são locais e não sincronizam entre dispositivos. Cada dia tem seus campos, mesmo quando o movimento se repete.
-Escolha a semana no topo. A troca de fase é manual. Marque cada série para iniciar o descanso. Ao repetir um treino, use o botão no fim da lista para desmarcar as séries sem apagar cargas. O relógio é visual, não emite aviso sonoro.
+Treino da Manu • v9
+
+Escolha o dia no topo para ver os cinco exercícios. A ficha é a mesma toda semana.
+Marque cada série para iniciar o descanso sugerido. O relógio é visual e pode ser reiniciado ou zerado. No coice, marque a série depois de fazer os dois lados.
+No fim da lista, marque o cardio de 20 a 30 minutos conforme sua disponibilidade.
+O modo curto é opcional. Ele mostra os três primeiros exercícios, com até duas séries cada. Toque de novo para voltar à ficha completa.
+Use “Desmarcar treino e cardio” ao repetir o treino. As cargas e notas ficam salvas no navegador, separadas por dia, sem sincronização entre dispositivos.
+A nova ficha começa com as séries desmarcadas e reaproveita os campos dos exercícios mantidos na mesma instalação. Confira suas cargas antes do uso.
+
+Mantenha os quatro arquivos do app juntos no mesmo diretório do site. Em HTTPS, abra online uma vez para preparar a versão offline. Se estiver vendo a versão anterior, recarregue a página com internet.

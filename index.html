@@ -3,66 +3,105 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fbf5f8;color:#361f2e;font:16px/1.42 system-ui,sans-serif}main{max-width:650px;margin:auto;padding:14px 14px 105px}header{background:#441833;color:white;border-radius:24px;padding:18px 18px 20px;position:relative;overflow:hidden}header svg{width:88px;position:absolute;right:14px;top:9px;transform:rotate(-14deg);opacity:.8}
-small{font-size:11px;font-weight:750;letter-spacing:1.7px;color:#ffc2dd}h1{font-size:29px;letter-spacing:-1px;margin:3px 0 17px}h2{font-size:23px;letter-spacing:-.6px;margin:19px 0 2px}p{margin:5px 0 12px}select,button,input{font:inherit;border:1px solid #dfcfd9;color:inherit;background:white;padding:10px;border-radius:12px;min-width:0}button,select{cursor:pointer;font-size:14px;font-weight:700}button{min-height:44px}select{width:100%;color:#421630}nav,.row,.pair,footer{display:flex;gap:7px;align-items:center;justify-content:space-between}nav{margin:13px 0}nav button{flex:1;padding:9px 2px}button[aria-pressed=true]{background:#a52563;border-color:#a52563;color:white}
+small{font-size:11px;font-weight:750;letter-spacing:1.7px;color:#ffc2dd}h1{font-size:29px;letter-spacing:-1px;margin:3px 0 17px}h2{font-size:23px;letter-spacing:-.6px;margin:19px 0 2px}p{margin:5px 0 12px}button,input{font:inherit;border:1px solid #dfcfd9;color:inherit;background:white;padding:10px;border-radius:12px;min-width:0}button{cursor:pointer;font-size:14px;font-weight:700}button{min-height:44px}nav,.row,.pair,footer{display:flex;gap:7px;align-items:center;justify-content:space-between}nav{margin:13px 0}nav button{flex:1;padding:9px 2px}button[aria-pressed=true]{background:#a52563;border-color:#a52563;color:white}
 .hint,label,details{font-size:14px;color:#674c5d}#brief{font-size:14px;margin-top:11px;color:#ffe2ef}#short{padding:8px 12px}progress{display:block;width:100%;accent-color:#a52563;height:11px;margin:8px auto}article,details{background:white;border:1px solid #ecdee6;border-radius:16px;padding:14px;margin:11px 0}article.done{background:#eef9ed;border-color:#b5d4bb}article b{font-size:17px;display:block}article span{font-size:14px;color:#822256;font-weight:600}.checks{display:flex;gap:7px;margin:12px 0 5px}.checks button{flex:1;background:#f9eff4;color:#88295a;border:none}.checks button[aria-pressed=true]{background:#2a6c50;color:white}
 .pair{align-items:end;display:grid;grid-template-columns:34% 1fr;margin-top:9px}.pair input{display:block;width:100%;font-size:16px;padding:8px;margin-top:3px}summary{cursor:pointer;font-weight:700}details p{margin-top:12px}footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(650px,100%);padding:12px 15px calc(12px + env(safe-area-inset-bottom));background:#441833;color:white;border-radius:18px 18px 0 0}footer button{color:white;border:1px solid #b688a2;background:#67344e;padding:7px;flex:1}footer strong{font-size:21px;font-variant-numeric:tabular-nums}footer small{display:block;font-size:9px}#warn{color:#832753;font-weight:600}.row p{margin:0}#reset{width:100%}#count{font-size:14px;font-weight:650}.finish{color:#276043}
+.cardio{cursor:pointer;display:flex;align-items:center;gap:12px;background:#f8e4ef;border-radius:16px;padding:14px;margin-bottom:14px}.cardio input{width:24px;height:24px;accent-color:#2a6c50;flex-shrink:0}.cardio strong{font-size:16px;color:#822256}
 </style></head><body><main>
 <header><svg viewBox="0 0 100 80" fill="#ff9dca" aria-hidden="true"><rect x="17" y="35" width="66" height="10" rx="4"/><rect x="17" y="12" width="14" height="56" rx="6"/><rect x="69" y="12" width="14" height="56" rx="6"/><rect x="4" y="23" width="10" height="34" rx="5"/><rect x="86" y="23" width="10" height="34" rx="5"/></svg>
 <small>FORÇA • 5 TREINOS</small><h1>Treino da Manu</h1>
-<select aria-label="Fase do treino" id="phase"><option>Semana 1 · Retomada</option><option>Semana 2 · Adaptação</option><option>Semana 3 em diante · Rotina</option></select>
-<div id="brief"></div></header>
+<div id="brief">5 exercícios por dia · Cardio de 20 a 30 min conforme sua disponibilidade</div></header>
 <p id="warn" hidden>O navegador bloqueou o armazenamento. Suas anotações só valem enquanto esta página estiver aberta.</p>
-<nav id="tabs" aria-label="Treinos"></nav><div class="row"><p class="hint" id="meta"></p><button id="short" aria-pressed="false">Modo 30 min</button></div>
+<nav id="tabs" aria-label="Treinos"></nav><div class="row"><p class="hint" id="meta"></p><button id="short" aria-pressed="false">Modo curto</button></div>
 <h2 id="focus"></h2><div id="count" aria-live="polite"></div><progress id="bar"></progress>
-<p class="hint">Aqueça por 5 min. Faça uma série leve no primeiro aparelho antes de contar as séries abaixo.</p>
+<p class="hint">Comece com uma série leve no primeiro aparelho. Ela não entra na contagem abaixo.</p>
 <details><summary>Como escolher a carga e progredir</summary>
 <p>Na volta, escolha um peso leve e termine cada série sentindo que ainda faria 3 ou 4 repetições bem feitas. Na rotina completa, deixe umas 2 de reserva. Se perder a técnica, diminua o peso.</p>
 <p>Quando alcançar o máximo de repetições em todas as séries em dois treinos seguidos, com boa execução e essa reserva, experimente o menor aumento disponível. Exemplo de registro para três séries de 8 a 12 repetições — 12 / 11 / 10.</p>
-<p>Use o descanso indicado como ponto de partida. Se precisar, descanse mais. No coice, faça os dois lados antes de marcar a série. O modo de 30 min mostra só os três primeiros exercícios, com até duas séries por exercício.</p>
-<p>Avance de fase quando estiver se recuperando bem. Se estiver com fadiga fora do habitual, tontura ou fraqueza, interrompa o treino e converse com a equipe que te acompanha.</p></details>
-<div id="cards"></div><p class="hint" id="walk"></p>
-<button id="reset">Desmarcar séries deste treino</button>
-<p class="hint">Cargas e anotações ficam neste navegador. Desmarcar mantém os registros. As marcações são separadas por fase e treino.</p>
+<p>Use o descanso indicado como ponto de partida. Se precisar, descanse mais. No coice, faça os dois lados antes de marcar a série. O modo curto mostra só os três primeiros exercícios, com até duas séries por exercício.</p>
+<p>Se estiver com fadiga fora do habitual, tontura ou fraqueza, interrompa o treino e converse com a equipe que te acompanha.</p></details>
+<div id="cards"></div><label class="cardio"><input type="checkbox" id="walk"><span><strong>Cardio · 20 a 30 min</strong><br>Conforme seu tempo e disposição.</span></label>
+<button id="reset">Desmarcar treino e cardio</button>
+<p class="hint">Cargas e anotações ficam neste navegador. Desmarcar mantém os registros. As marcações são separadas por treino.</p>
 </main><footer><div><small>DESCANSO</small><strong id="time" role="timer">00:00</strong></div><button data-sec="60">60 s</button><button data-sec="90">90 s</button><button data-sec="120">120 s</button><button data-sec="0">Zerar</button></footer>
 <script>
 const $=s=>document.getElementById(s);
-const plan=[
-['Glúteos e posterior',[
-['Elevação pélvica na máquina',3,'8–12',120,'1_2'],['Cadeira flexora',3,'10–12',90,'1_0'],['Leg press 45°',3,'10–12',120,'1_3'],['Cadeira abdutora',2,'12–20',60,'1_4']]],
-['Superiores A • Costas e peito',[
-['Puxada alta',3,'8–12',90,'2_0'],['Chest press',3,'8–12',90,'4_0'],['Remada baixa',2,'10–12',90,'2_1'],['Crucifixo inverso na máquina',2,'12–15',60,'2_6'],['Rosca bíceps na máquina',2,'10–12',60,'2_3']]],
-['Quadríceps e panturrilhas',[
-['Agachamento no hack',3,'8–12',120,'3_2'],['Cadeira extensora',2,'10–15',90,'3_0'],['Cadeira flexora',2,'10–12',90,'3_flex'],['Panturrilha na máquina',3,'12–20',60,'3_6']]],
-['Superiores B • Ombros e braços',[
-['Remada articulada',3,'8–12',90,'2_2'],['Chest press',2,'8–12',90,'4_0'],['Desenvolvimento na máquina',2,'8–12',90,'4_1'],['Tríceps sentado (dip machine)',2,'10–12',60,'4_3'],['Abdominal na máquina',2,'12–15',60,'4_4']]],
-['Glúteos e pernas',[
-['Elevação pélvica na máquina',2,'8–12',120,'5_0'],['Leg press 45°',2,'10–12',120,'5_leg'],['Cadeira flexora',3,'10–12',90,'5_4'],['Coice na máquina',2,'12–15 por perna',60,'5_2'],['Panturrilha na máquina',2,'12–20',60,'5_6']]]];
-const schedule=[[[0,'Seg'],[1,'Qua'],[2,'Sex']],[[0,'Seg'],[1,'Ter'],[2,'Qui'],[3,'Sex']],[[0,'Seg'],[1,'Ter'],[2,'Qua'],[3,'Qui'],[4,'Sex']]];
+const plan = [
+  ['Glúteos e posterior', [
+    ['Elevação pélvica na máquina', 3, '8–12', 120, '1_2'],
+    ['Cadeira flexora', 3, '10–12', 90, '1_0'],
+    ['Leg press 45°', 3, '10–12', 120, '1_3'],
+    ['Cadeira abdutora', 3, '12–15', 60, '1_4'],
+    ['Coice na máquina', 2, '12 por perna', 60, '1_5']
+  ]],
+  ['Costas, superiores e abdômen', [
+    ['Puxada alta', 3, '10–12', 90, '2_0'],
+    ['Remada baixa', 3, '10–12', 90, '2_1'],
+    ['Chest press', 3, '10–12', 90, '4_0'],
+    ['Crucifixo inverso na máquina', 3, '12–15', 60, '2_6'],
+    ['Abdominal na máquina', 2, '15', 60, '2_abs']
+  ]],
+  ['Quadríceps e panturrilhas', [
+    ['Agachamento no hack', 3, '8–12', 120, '3_2'],
+    ['Leg press 45°', 3, '10–12', 120, '3_1'],
+    ['Cadeira extensora', 3, '10–12', 90, '3_0'],
+    ['Cadeira adutora', 2, '12–15', 60, '3_3'],
+    ['Panturrilha na máquina', 3, '15–20', 60, '3_6']
+  ]],
+  ['Superiores e abdômen', [
+    ['Remada articulada', 3, '10–12', 90, '2_2'],
+    ['Desenvolvimento na máquina', 3, '10–12', 90, '4_1'],
+    ['Crucifixo de peito (peck deck)', 3, '10–12', 60, '4_2'],
+    ['Tríceps sentado (dip machine)', 3, '10–12', 60, '4_3'],
+    ['Abdominal na máquina', 2, '15', 60, '4_4']
+  ]],
+  ['Glúteos e posterior', [
+    ['Elevação pélvica na máquina', 3, '8–12', 120, '5_0'],
+    ['Cadeira flexora', 3, '10–12', 90, '5_4'],
+    ['Coice na máquina', 2, '12 por perna', 60, '5_2'],
+    ['Cadeira abdutora', 3, '15–20', 60, '5_3'],
+    ['Panturrilha na máquina', 3, '15–20', 60, '5_6']
+  ]]
+];
+const days = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'];
 const memory={};function read(k){try{return localStorage.getItem(k)??''}catch{$('warn').hidden=false;return memory[k]||''}}
 function save(k,v){memory[k]=String(v);try{localStorage.setItem(k,v)}catch{$('warn').hidden=false}}
-const prefix='manu8_';let phase=Number(read(prefix+'phase'))||0,day=Number(read(prefix+'day'))||0,short=false;
-$('phase').selectedIndex=phase;
-$('phase').onchange=e=>{phase=e.target.selectedIndex;save(prefix+'phase',phase);day=0;render()};
+// Keep existing weight and note IDs. Changed set order needs fresh checkmarks.
+const prefix = 'manu8_';
+const checkKey = (id, j) => 'manu9_check_' + id + '_' + j;
+const cardioKey = () => 'manu9_cardio_' + day;
+let day = Number(read(prefix+'day')) || 0, short = false;
+if (!Number.isInteger(day) || !plan[day]) day = 0;
+$('walk').onchange = () => save(cardioKey(), $('walk').checked ? '1' : '0');
 $('short').onclick=()=>{short=!short;render()};
 function tally(){const all=document.querySelectorAll('.checks button').length,done=document.querySelectorAll('.checks [aria-pressed=true]').length;
-$('bar').max=all;$('bar').value=done;$('count').textContent=done+' de '+all+' séries'+(all===done?' • Treino concluído!':'');$('count').classList.toggle('finish',all===done);
+$('bar').max=all;$('bar').value=done;$('count').textContent=done+' de '+all+' séries'+(all===done?' • Musculação concluída!':'');$('count').classList.toggle('finish',all===done);
 document.querySelectorAll('article').forEach(c=>c.classList.toggle('done',!c.querySelector('[aria-pressed=false]')))}
 function render(){
-const days=schedule[phase]; if(!days.some(d=>d[0]===day))day=0;save(prefix+'day',day);
-$('brief').textContent=['3 manhãs • Uma série leve por exercício. Comece em 04/01 e deixe um dia livre entre os treinos.','4 manhãs • Até duas séries por exercício. Quarta livre para recuperação.','5 manhãs • Até 50 min por treino. Ajuste os dias conforme sua folga e seu descanso.'][phase];
-$('tabs').replaceChildren();days.forEach(([d,name])=>{const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',d===day);b.onclick=()=>{day=d;render()};$('tabs').append(b)});
+save(prefix+'day',day);
+$('walk').checked = read(cardioKey()) === '1';
+$('tabs').replaceChildren();days.forEach((name,d)=>{const b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',d===day);b.onclick=()=>{day=d;render()};$('tabs').append(b)});
 const [title,list]=plan[day];$('focus').textContent=title;$('short').setAttribute('aria-pressed',short);
 $('meta').textContent='Treino '+(day+1)+' • '+(short?'3 exercícios':list.length+' exercícios');
-$('cards').replaceChildren();list.slice(0,short?3:list.length).forEach(([name,n,rep,rest,id],i)=>{
-const sets=Math.min(n,phase+1,short?2:3),a=document.createElement('article');
+$('cards').replaceChildren();list.slice(0,short?3:list.length).forEach(([name,n,rep,rest,id])=>{
+const sets=short ? Math.min(n,2) : n,a=document.createElement('article');
 a.innerHTML='<b>'+name+'</b><span>'+sets+' × '+rep+' · descanso de '+rest+' s</span><div class="checks"></div><div class="pair"><label>Carga<input placeholder="kg"></label><label>Repetições / notas<input placeholder="Reps ou ajuste do banco"></label></div>';
-for(let j=0;j<sets;j++){const b=document.createElement('button'),k=prefix+'check_'+[phase,day,i,j].join('_');b.dataset.key=k;const mark=v=>{b.setAttribute('aria-pressed',v);b.textContent=(v?'✓ ':'')+'Série '+(j+1)};
+for(let j=0;j<sets;j++){const b=document.createElement('button'),k=checkKey(id,j);b.dataset.key=k;const mark=v=>{b.setAttribute('aria-pressed',v);b.textContent=(v?'✓ ':'')+'Série '+(j+1)};
 mark(read(k)==='1');b.onclick=()=>{let v=b.getAttribute('aria-pressed')!=='true';save(k,v?'1':'0');mark(v);tally();if(v)timer(rest)};a.querySelector('.checks').append(b)}
 a.querySelectorAll('input').forEach((input,f)=>{const suffix=f?'note':'load',key=prefix+day+'_'+id+'_'+suffix;
 input.value=read(key)||(read(key+'_edit')?'':read('treinoTexto_d'+id+'_'+suffix));input.oninput=()=>{save(key,input.value);save(key+'_edit','1')}});$('cards').append(a)});
-$('walk').textContent=(day===1||day===3)?'Se estiver bem e sobrar tempo, caminhe de 10 a 15 min num ritmo que permita conversar. Pode ser em outro horário.':'Se a manhã estiver corrida, use o modo de 30 min. Não precisa compensar as séries no dia seguinte.';tally()}
-$('reset').onclick=()=>{if(confirm('Desmarcar todas as séries deste dia e fase, inclusive as ocultas? Cargas e notas ficam salvas.')){for(let i=0;i<5;i++)for(let j=0;j<3;j++)save(prefix+'check_'+[phase,day,i,j].join('_'),'0');timer(0);render()}};
+tally();
+}
+$('reset').onclick = () => {
+  if (!confirm('Desmarcar todas as séries e o cardio deste dia, incluindo as séries ocultas? Cargas e notas ficam salvas.')) return;
+  for (const [, sets, , , id] of plan[day][1]) {
+    for (let j=0; j<sets; j++) save(checkKey(id,j), '0');
+  }
+  save(cardioKey(), '0');
+  timer(0);
+  render();
+};
 let until=0;function tick(){const left=Math.max(0,Math.ceil((until-Date.now())/1000));$('time').textContent=until&&!left?'Pronto':[Math.floor(left/60),left%60].map(v=>String(v).padStart(2,'0')).join(':')}
 function timer(s){until=s?Date.now()+s*1000:0;tick()}setInterval(tick,500);document.querySelectorAll('footer button').forEach(b=>b.onclick=()=>timer(+b.dataset.sec));render();
-if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('service-worker.js?v=8');
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('service-worker.js?v=9');
 </script></body></html>
