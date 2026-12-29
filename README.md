@@ -2,6 +2,8 @@
 
 App web para acompanhar uma ficha de musculação de cinco dias pelo celular. Pode ser instalado e continua funcionando sem internet.
 
+Feito com auxílio do ChatGPT, para uso pessoal.
+
 [Abrir o app](https://manuelamariano.github.io/meu-treino-5-dias/)
 
 ![Tela do treino antes e depois de marcar duas séries](docs/telas.png)
