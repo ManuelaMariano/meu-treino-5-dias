@@ -1,7 +1,4 @@
-Versão final revisada v7.
-Dia 1: removida Mesa flexora.
-Dia 2: Crucifixo inverso no lugar da Puxada baixa.
-Dia 3: saiu Hip Thrust e entrou Panturrilha.
-Dia 4: Crucifixo de peito / Peck Deck.
-Dia 5: adicionada Panturrilha.
-Commit sugerido: Revisa treino completo e adiciona panturrilha
+Treino da Manu • Janeiro de 2027
+Para atualizar sua página, mantenha os quatro arquivos do app juntos no mesmo diretório do site. Em HTTPS, abra online uma vez para preparar a versão offline. Se já usava a versão 7, recarregue a página depois da atualização.
+O navegador procura registros antigos para exercícios equivalentes se o endereço do site e o navegador forem os mesmos. Confira as cargas antes do uso. Os campos são locais e não sincronizam entre dispositivos. Cada dia tem seus campos, mesmo quando o movimento se repete.
+Escolha a semana no topo. A troca de fase é manual. Marque cada série para iniciar o descanso. Ao repetir um treino, use o botão no fim da lista para desmarcar as séries sem apagar cargas. O relógio é visual, não emite aviso sonoro.
